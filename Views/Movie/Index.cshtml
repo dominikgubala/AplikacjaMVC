@@ -1,0 +1,25 @@
+@model IEnumerable<AplikacjaMVC.Models.MovieModel>
+
+<h2>Lista filmów</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Rok</th>
+            <th>Gatunek</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Title</td>
+                <td>@movie.Year</td>
+                <td>@movie.Genre</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("AddMovieView")">Dodaj nowy film</a>

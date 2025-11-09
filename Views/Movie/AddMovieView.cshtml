@@ -1,0 +1,23 @@
+@model AplikacjaMVC.Models.MovieModel
+
+@{
+    ViewData["Title"] = "Dodaj nowy film";
+}
+
+<h2>Dodaj nowy film</h2>
+
+<form asp-action="AddMovieView" method="post">
+    <div>
+        <label>Tytuł:</label>
+        <input asp-for="Title" />
+    </div>
+    <div>
+        <label>Rok produkcji:</label>
+        <input asp-for="Year" type="number" />
+    </div>
+    <div>
+        <label>Gatunek:</label>
+        <input asp-for="Genre" />
+    </div>
+    <button type="submit">Dodaj film</button>
+</form>
