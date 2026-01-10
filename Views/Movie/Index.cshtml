@@ -8,6 +8,9 @@
             <th>Tytuł</th>
             <th>Rok</th>
             <th>Gatunek</th>
+            <th>Długość (min)</th>
+            <th>Reżyser</th>
+            <th>Akcje</th>
         </tr>
     </thead>
     <tbody>
@@ -17,9 +20,35 @@
                 <td>@movie.Title</td>
                 <td>@movie.Year</td>
                 <td>@movie.Genre</td>
+                <td>@movie.Duration</td>
+                <td>@movie.Director</td>
+                <th>
+                    <a asp-controller="Movie" asp-action="EditMovieView" asp-route-id="@movie.Id">Edytuj</a>
+                    <span> | </span>
+                    <a asp-controller="Movie" asp-action="DeleteMovieView" asp-route-id="@movie.Id" data-action="deleteMovie">Usuń</a>
+                </th>
             </tr>
         }
     </tbody>
 </table>
 
-<a href="@Url.Action("AddMovieView")">Dodaj nowy film</a>
+<div class="actions">
+    <a class="btn btn-primary" href="@Url.Action("AddMovieView")">Dodaj nowy film</a>
+</div>
+
+<div id="data-response" data-type="None" data-name=""></div>
+
+@section Scripts {
+    <script>
+        const dataResponse = document.getElementById('data-response');
+        
+        @if (TempData["Message"] != null)
+        {
+            <text>
+                var response = @Html.Raw(TempData["Message"]);
+                dataResponse.setAttribute('data-type', response.Type);
+                dataResponse.setAttribute('data-name', response.Data);
+            </text>
+        }
+    </script>
+}

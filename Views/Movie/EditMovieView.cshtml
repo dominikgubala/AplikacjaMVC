@@ -1,0 +1,33 @@
+@model AplikacjaMVC.Models.MovieModel
+
+@{
+    ViewData["Title"] = "Edytuj film";
+}
+
+<h2>Edytuj film</h2>
+
+<form asp-action="EditMovieView" method="post" class="row">
+    <div class="mb-2">
+        <label for="formTitle" class="form-label">Tytuł</label>
+        <input id="formTitle" class="form-control" asp-for="Title" required/>
+    </div>
+    <div class="mb-2">
+        <label for="formYear" class="form-label">Rok produkcji</label>
+        <input id="formYear" class="form-control" asp-for="Year" type="number" required/>
+    </div>
+    <div class="mb-2">
+        <label for="formDuration" class="form-label">Gatunek</label>
+        <input id="formDuration" class="form-control" asp-for="Genre" required/>
+    </div>
+    <div class="mb-2">
+        <label for="formDuration" class="form-label">Długość</label>
+        <input id="formDuration" class="form-control" asp-for="Duration" type="number" min="1" required/>
+    </div>
+    <div class="mb-2">
+        <label for="formDirector" class="form-label">Reżyser</label>
+        <input id="formDirector" class="form-control" asp-for="Director" required/>
+    </div>
+    <div class="mb-2">
+        <button class="btn btn-primary" type="submit">Zapisz film</button>
+    </div>
+</form>

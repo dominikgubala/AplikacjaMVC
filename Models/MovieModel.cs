@@ -6,4 +6,6 @@ public class MovieModel
     public required string Title { get; set; }
     public int Year { get; set; }
     public required string Genre { get; set; }
+    public required string Duration { get; set; }
+    public required string Director { get; set; }
 }
